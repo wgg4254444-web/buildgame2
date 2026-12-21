@@ -11,6 +11,10 @@ commands:
     description: Simpan posisi gedung dari tempat kamu berdiri
     usage: /buildarea
     permission: buildgame.admin
+  buildcreate:
+    description: Buat kotak bedrock 10x10x30 di tempat kamu berdiri
+    usage: /buildcreate
+    permission: buildgame.admin
   gift:
     description: Simulasi hadiah TikTok untuk tes
     usage: /gift <nama> [jumlah]
