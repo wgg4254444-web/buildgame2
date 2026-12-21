@@ -115,6 +115,39 @@ public class BuildGame extends JavaPlugin implements Listener {
             return true;
         }
 
+        if (name.equals("buildcreate")) {
+            if (!(sender instanceof Player)) {
+                sender.sendMessage(ChatColor.RED + "Perintah ini hanya untuk pemain.");
+                return true;
+            }
+            Block base = ((Player) sender).getLocation().getBlock();
+            World w = base.getWorld();
+            int ox = base.getX();
+            int oy = base.getY();
+            int oz = base.getZ();
+
+            getConfig().set("build.world", w.getName());
+            getConfig().set("build.x", ox);
+            getConfig().set("build.y", oy);
+            getConfig().set("build.z", oz);
+            saveConfig();
+
+            // Kotak luar 12 x 12 x 32: lantai dan langit-langit bedrock, dinding bedrock, bagian dalam 10 x 10 x 30 kosong.
+            for (int x = ox - 1; x <= ox + 10; x++) {
+                for (int y = oy - 1; y <= oy + 30; y++) {
+                    for (int z = oz - 1; z <= oz + 10; z++) {
+                        boolean shell = x == ox - 1 || x == ox + 10
+                                || z == oz - 1 || z == oz + 10
+                                || y == oy - 1 || y == oy + 30;
+                        w.getBlockAt(x, y, z).setType(shell ? Material.BEDROCK : Material.AIR, false);
+                    }
+                }
+            }
+            scanFloors();
+            sender.sendMessage(ChatColor.GREEN + "Kotak bedrock dibuat. Posisi gedung disimpan.");
+            return true;
+        }
+
         if (name.equals("gift")) {
             if (args.length < 1) {
                 sender.sendMessage(ChatColor.YELLOW + "Pakai: /gift <nama> [jumlah]");
