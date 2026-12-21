@@ -1,0 +1,24 @@
+ name: BuildGame
+version: 1.0
+main: com.streamer.buildgame.BuildGame
+api-version: '26.3'
+commands:
+  custom:
+    description: Atur target win
+    usage: /custom win <1-25>
+    permission: buildgame.admin
+  buildarea:
+    description: Simpan posisi gedung dari tempat kamu berdiri
+    usage: /buildarea
+    permission: buildgame.admin
+  gift:
+    description: Simulasi hadiah TikTok untuk tes
+    usage: /gift <nama> [jumlah]
+    permission: buildgame.admin
+  buildreset:
+    description: Reset blok yang sudah dipasang
+    usage: /buildreset
+    permission: buildgame.admin
+permissions:
+  buildgame.admin:
+    default: op
